@@ -10,6 +10,7 @@ body {
 .navbar {
   background-color: skyblue;
     padding: 15px;
+  min-height: 87px;
 }
 
 .navbar-brand {
@@ -21,11 +22,11 @@ body {
 
 .nav-link {
     color: white;
-    margin: 5px;
+    margin: 2px;
 }
 
 h1, h2 {
-  color: skyblue;
+  color: white;
 }
 
 
@@ -33,26 +34,26 @@ footer {
   background-color: skyblue;
     color: white;
     text-align: center;
-    padding: 15px;
+    padding: 5px;
 }
 
 
 
 .page-title {
-  background-color: skyblue;
-    color: white;
+  background-color: transparent;
+    color: black;
     text-align: center;
-    padding: 60px 20px;
-    margin-top: 50px;
+    padding: 30px 10px;
+    margin-top: 10px;
 }
 
 .page-title h1 {
-    color: white;
+  color: skyblue;
     font-size: 35px;
 }
 
 .page-title p {
-    color: white;
+  color: black;
 }
 
 
@@ -63,6 +64,7 @@ footer {
     background-color: white;
     padding: 10px;
     cursor: pointer;
+    overflow: hidden;
 }
 
 .gallery-item img {
@@ -70,6 +72,12 @@ footer {
     height: 250px;
     object-fit: cover;
     border-radius: 10px;
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+  filter: brightness(1.08);
 }
 
 figure {
@@ -79,6 +87,12 @@ figure {
     padding: 10px;
     border: 1px solid lightgrey;
     border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+figure:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
 }
 
 figcaption {
@@ -126,20 +140,20 @@ footer {
 
 
 .page-title {
-  background-color: skyblue;
-    color: white;
+  background-color: transparent;
+    color: black;
     text-align: center;
     padding: 60px 20px;
     margin-top: 50px;
 }
 
 .page-title h1 {
-    color: white;
+  color: skyblue;
     font-size: 35px;
 }
 
 .page-title p {
-    color: white;
+  color: black;
 }
 
 
@@ -247,6 +261,22 @@ footer {
 }
 .table-responsive tbody th { color: skyblue; }
 .table-responsive tbody tr:hover { background: aliceblue; }
+.accommodation-table .stay-photo {
+  display: inline-block;
+  width: 150px;
+  height: 100px;
+  margin-right: 14px;
+  object-fit: cover;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+.accommodation-table {
+  width: 100%;
+  min-width: 720px;
+  table-layout: fixed;
+}
+.accommodation-table th:first-child { width: 72%; }
+.accommodation-table td { width: 28%; }
 .table-responsive .badge {
   margin: 2px;
   padding: 8px 10px;
@@ -321,49 +351,52 @@ main:has(.hero) { padding-bottom: 0; }
   text-shadow: 0 2px 8px color-mix(in srgb, black 80%, transparent);
 }
 .hero .facts {
+  width: 100%;
   max-width: 362px;
-  padding: 0.8rem;
-  font-size: 1rem;
+  height: 100%;
+  padding: 13px;
+  font-size: 16px;
   line-height: 1.2;
-  color: white;
-  background: color-mix(in srgb, midnightblue 88%, transparent);
+  color: darkslategray;
+  background: white;
   border: 1px solid color-mix(in srgb, white 45%, transparent);
   border-radius: 14px;
   box-shadow: 0 12px 32px color-mix(in srgb, black 25%, transparent);
   backdrop-filter: blur(6px);
 }
 .hero .facts h2 {
-  color: white;
-  margin-bottom: 0.55rem;
-  font-size: 1.125rem;
+  color: darkslategray;
+  margin-bottom: 9px;
+  font-size: 18px;
+  font-weight: 800;
 }
 .hero .facts dl {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
-  gap: 0.35rem 0.6rem;
+  gap: 6px 10px;
 }
 .hero .facts dt,
 .hero .facts dd {
   margin: 0;
 }
 .hero .facts dt {
-  color: gold;
+  color: darkslategray;
 }
 .hero .facts dd {
   text-align: right;
 }
 .hero-links {
   list-style: none;
-  margin: 0.7rem 0 0;
-  padding: 0.65rem 0 0;
+  margin: 11px 0 0;
+  padding: 10px 0 0;
   border-top: 1px solid color-mix(in srgb, white 35%, transparent);
   line-height: 1.2;
 }
 .hero-links li + li {
-  margin-top: 0.25rem;
+  margin-top: 4px;
 }
 .hero-links a {
-  color: gold;
+  color: darkslategray;
   font-weight: bold;
 }
 .hero-links a:hover {
@@ -396,10 +429,13 @@ main:has(.hero) { padding-bottom: 0; }
 }
 .card {
   box-shadow: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .card:hover {
-  box-shadow: none;
+  transform: translateY(-8px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
 }
+/* Dark mode colors */
 [data-bs-theme="dark"] .facts,
 [data-bs-theme="dark"] .estimate,
 [data-bs-theme="dark"] figure,
@@ -416,11 +452,19 @@ main:has(.hero) { padding-bottom: 0; }
 [data-bs-theme="dark"] .table-responsive caption,
 [data-bs-theme="dark"] .table-responsive tbody th,
 [data-bs-theme="dark"] main section.container > p a {
-  color: steelblue;
+  color: lightskyblue;
 }
 [data-bs-theme="dark"] .hero .facts {
   background: black;
   color: white;
+  border-color: color-mix(in srgb, white 45%, transparent);
+}
+[data-bs-theme="dark"] .hero .facts dt,
+[data-bs-theme="dark"] .hero-links a {
+  color: white;
+}
+[data-bs-theme="dark"] .hero-links {
+  border-color: color-mix(in srgb, white 35%, transparent);
 }
 [data-bs-theme="dark"] figure figcaption,
 [data-bs-theme="dark"] .modal-title {
@@ -430,3 +474,30 @@ main:has(.hero) { padding-bottom: 0; }
 [data-bs-theme="dark"] .modal-title {
   color: aliceblue;
 }
+
+.destination-info {
+  padding: 12px 4px 18px;
+  color: black;
+}
+.destination-info h3 {
+  margin: 6px 0;
+  color: skyblue;
+  font-weight: bold;
+}
+.destination-info p {
+  margin-bottom: 0;
+}
+[data-bs-theme="dark"] .destination-info,
+[data-bs-theme="dark"] .destination-info h3 {
+  color: aliceblue;
+}
+
+/* Activity information remains below destination images */
+.card .card-img-top { display: block; }
+.card .card-body { position: static; }
+.card .badge { position: static; display: inline-block; }
+.card h3,
+.destination-info h3 {
+  font-weight: 800;
+}
+
