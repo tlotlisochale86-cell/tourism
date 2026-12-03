@@ -4,7 +4,7 @@ function setTheme(theme) {
   localStorage.setItem("theme", theme);              
   themeBtn.textContent = theme === "dark" ? "Light mode" : "Dark mode";
 }
-setTheme(localStorage.getItem("theme") || "light");
+setTheme(localStorage.getItem("theme") || (document.body.classList.contains("home-page") ? "dark" : "light"));
 themeBtn.addEventListener("click", function () {
   const now = document.documentElement.getAttribute("data-bs-theme");
   setTheme(now === "dark" ? "light" : "dark");
